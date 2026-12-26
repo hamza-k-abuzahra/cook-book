@@ -1,0 +1,122 @@
+.art { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.art {
+  --ink: #4a1f1a; --sw: 4;
+  --red: #d1432a; --org: #ee7b22; --yel: #f5bd3a; --grn: #8a9a3a; --blu: #3f9c95;
+  --pnk: #ef8f9f; --brn: #9a5429; --gry: #f3dfc0; --wht: #fff3d6; --drk: #5b2a20;
+}
+.s { stroke: var(--ink); stroke-width: var(--sw); stroke-linejoin: round; }
+.l { fill: none; stroke: var(--ink); stroke-width: var(--sw); stroke-linecap: round; stroke-linejoin: round; }
+.nl { stroke: none; }
+.lite { stroke: var(--wht); }
+.small { --sw: 6; }
+.red { fill: var(--red); } .org { fill: var(--org); } .yel { fill: var(--yel); } .grn { fill: var(--grn); } .blu { fill: var(--blu); }
+.pnk { fill: var(--pnk); } .brn { fill: var(--brn); } .gry { fill: var(--gry); } .wht { fill: var(--wht); } .drk { fill: var(--drk); }
+
+/* The twitch: flick between three wobbly versions of the same picture. */
+.all { filter: url(#wobble1); }
+.moving .all { animation: jitter .48s steps(1) infinite; }
+@keyframes jitter { 0% { filter: url(#wobble1); } 33% { filter: url(#wobble2); } 66% { filter: url(#wobble3); } }
+
+/* The echo lines */
+.echo .s, .echo .l { stroke: var(--e); stroke-width: var(--w); }
+.echo .s { fill: var(--e); }
+.echo1 { --e: #fff3d6; --w: 14; } .echo2 { --e: #ee7b22; --w: 27; } .echo3 { --e: #b8324a; --w: 41; }
+.echo1 .small { --w: 24; } .echo2 .small { --w: 46; } .echo3 .small { --w: 70; }
+
+/* The still grid: one flat tint of whatever colour is behind it. */
+.wall { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wall .s { fill: color-mix(in oklab, var(--bg), var(--plum) 13%); stroke: var(--bg); stroke-width: 7; }
+.wall .l { stroke: var(--bg); stroke-width: 7; }
+
+/* Moving parts. Origins are in the 200x200 drawing space. */
+.moving .k-knife { animation: knife 1s ease-in-out infinite; }
+@keyframes knife { 0%, 100% { transform: translate(5px, -20px) rotate(3deg); } 40%, 55% { transform: translateY(12px); } }
+.k-coin2 { opacity: 0; }
+.moving .k-coin { animation: coin 1s ease-out infinite; }
+.moving .k-coin0 { animation-name: coin-new; transform-origin: 146px 119px; }
+.moving .k-coin2 { animation-name: coin-gone; }
+@keyframes coin { 0%, 45% { transform: translateX(-27px); } 80%, 100% { transform: none; } }
+@keyframes coin-new { 0%, 45% { transform: translateX(-27px) scaleX(.2); } 80%, 100% { transform: none; } }
+@keyframes coin-gone { 0%, 45% { transform: translateX(-27px); opacity: 1; } 80%, 100% { transform: none; opacity: 0; } }
+
+.k-flame { transform-origin: 0 0; }
+.moving .k-flame { animation: flame .5s ease-in-out infinite alternate; }
+@keyframes flame { from { transform: scale(1.05, .75) skewX(5deg); } to { transform: scale(.92, 1.15) skewX(-6deg); } }
+.moving .k-steam { animation: steam 1.7s linear infinite; }
+@keyframes steam { 0% { transform: translateY(14px); opacity: 0; } 35% { opacity: 1; } 100% { transform: translateY(-18px); opacity: 0; } }
+
+.moving .k-lid { animation: lid .42s ease-in-out infinite alternate; transform-origin: 100px 76px; }
+@keyframes lid { from { transform: translateY(-1px) rotate(-3deg); } to { transform: translateY(-9px) rotate(4deg); } }
+.moving .k-bubble { animation: bubble 1.7s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes bubble { 0% { transform: translateY(8px) scale(.4); } 70% { transform: translateY(-26px) scale(1.1); opacity: 1; } 85%, 100% { transform: translateY(-32px) scale(1.5); opacity: 0; } }
+
+.moving .k-toss { animation: toss 1.3s infinite; transform-box: fill-box; transform-origin: center; --up: -58px; }
+.moving .k-high { --up: -80px; }
+@keyframes toss {
+  0%, 14% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .5, 1); }
+  50% { transform: translateY(var(--up)) rotate(200deg); animation-timing-function: cubic-bezier(.5, 0, .8, .4); }
+  84%, 100% { transform: rotate(360deg); }
+}
+.moving .k-pan { animation: pan 1.3s ease-in-out infinite; transform-origin: 90px 150px; }
+@keyframes pan { 0%, 100% { transform: none; } 8% { transform: translateY(5px) rotate(3deg); } 24% { transform: translateY(-7px) rotate(-7deg); } 45% { transform: none; } 88% { transform: translateY(4px); } }
+
+.moving .k-flip { animation: flip 1.9s infinite; transform-origin: 100px 77px; }
+@keyframes flip {
+  0%, 38% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .5, 1); }
+  64% { transform: translateY(-46px) rotateX(180deg); animation-timing-function: cubic-bezier(.5, 0, .8, .4); }
+  88%, 100% { transform: rotateX(360deg); }
+}
+
+.moving .k-rise { animation: rise 2.6s ease-in-out infinite alternate; transform-origin: 100px 146px; }
+@keyframes rise { from { transform: scale(.86, .5); } 80%, to { transform: none; } }
+.moving .k-glow { animation: glow .9s ease-in-out infinite alternate; }
+@keyframes glow { to { opacity: .55; } }
+.moving .k-knob { animation: spin 5.2s ease-in-out infinite; transform-origin: 74px 33px; }
+
+.moving .k-whisk { animation: whisk 1.1s linear infinite; transform-origin: 100px 20px; }
+@keyframes whisk {
+  0%, 100% { transform: translate(-32px, 0) rotate(7deg); } 12% { transform: translate(-23px, 6px) rotate(5deg); }
+  25% { transform: translate(0, 9px); } 38% { transform: translate(23px, 6px) rotate(-5deg); }
+  50% { transform: translate(32px, 0) rotate(-7deg); } 62% { transform: translate(23px, -6px) rotate(-5deg); }
+  75% { transform: translate(0, -9px); } 88% { transform: translate(-23px, -6px) rotate(5deg); }
+}
+.moving .k-swirl { animation: swirl 1.1s ease-in-out infinite alternate; }
+@keyframes swirl { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
+
+.moving .k-shake { animation: shake .34s ease-in-out infinite alternate; transform-origin: 160px 30px; }
+@keyframes shake { from { transform: translateY(-7px) rotate(-5deg); } to { transform: translateY(5px) rotate(5deg); } }
+.moving .k-grain { animation: grain .85s ease-in infinite; }
+@keyframes grain { from { transform: translateY(-22px); } 85% { opacity: 1; } to { transform: translateY(40px); opacity: 0; } }
+
+.k-flow { stroke-dasharray: 10 9; }
+.moving .k-flow { animation: flow .45s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -19; } }
+.moving .k-wobble { animation: wobble .8s ease-in-out infinite alternate; transform-origin: 124px 140px; }
+@keyframes wobble { from { transform: translateX(-8px) rotate(-16deg); } to { transform: translateX(8px) rotate(16deg); } }
+.moving .k-splash { animation: splash .75s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes splash { from { transform: none; } to { transform: translate(var(--dx), -22px) scale(0); } }
+
+.moving .k-tilt { animation: tilt 1.6s ease-in-out infinite alternate; transform-origin: 110px 60px; }
+@keyframes tilt { from { transform: translateY(2px) rotate(3deg); } to { transform: translateY(-4px) rotate(-3deg); } }
+.moving .k-stream { animation: stream .5s ease-in-out infinite alternate; transform-origin: 59px 0; }
+@keyframes stream { from { transform: scaleX(.8); } to { transform: scaleX(1.15); } }
+.moving .k-fill { animation: fill 3.2s ease-in-out infinite alternate; transform-origin: 60px 182px; }
+@keyframes fill { from { transform: scaleY(.3); } to { transform: scaleY(1.15); } }
+
+.moving .k-roll { animation: roll .9s ease-in-out infinite alternate; }
+@keyframes roll { from { transform: translateY(-34px); } to { transform: translateY(38px); } }
+.moving .k-dough { animation: dough .9s ease-in-out infinite alternate; transform-origin: 100px 110px; }
+@keyframes dough { from { transform: scale(.94, .9); } to { transform: scale(1.04, 1.1); } }
+
+.moving .k-hand { animation: spin 4s steps(12) infinite; transform-origin: 100px 116px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.moving .k-ring { animation: ring 4s linear infinite; transform-origin: 100px 180px; }
+@keyframes ring { 0%, 78%, 100% { transform: none; } 81%, 87%, 93% { transform: rotate(-5deg); } 84%, 90%, 96% { transform: rotate(5deg); } }
+
+.moving .k-lift { animation: lift 2.8s ease-in-out infinite; transform-origin: 174px 146px; }
+@keyframes lift { 0%, 18%, 100% { transform: none; } 45%, 78% { transform: translateY(-34px) rotate(24deg); } }
+.moving .k-twinkle { animation: twinkle 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes twinkle { 0%, 100% { transform: scale(.2); } 50% { transform: scale(1.1) rotate(30deg); } }
+
+@media (prefers-reduced-motion: reduce) { .art, .art * { animation: none !important; } }
